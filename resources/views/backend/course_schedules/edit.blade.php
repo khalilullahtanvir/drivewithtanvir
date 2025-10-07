@@ -39,17 +39,17 @@
                         
                         <div class="mb-3">
                             <label>Day</label>
-                            <select name="days" class="form-control" required>
+                            <select name="day" class="form-control" required>
                                 <option value="">-- Select Day --</option>
-                                <option value="Monday" {{ $courseSchedule->days == 'Monday' ? 'selected' : '' }}>Monday</option>
-                                <option value="Tuesday" {{ $courseSchedule->days == 'Tuesday' ? 'selected' : '' }}>Tuesday</option>
-                                <option value="Wednesday" {{ $courseSchedule->days == 'Wednesday' ? 'selected' : '' }}>Wednesday</option>
-                                <option value="Thursday" {{ $courseSchedule->days == 'Thursday' ? 'selected' : '' }}>Thursday</option>
-                                <option value="Friday" {{ $courseSchedule->days == 'Friday' ? 'selected' : '' }}>Friday</option>
-                                <option value="Saturday" {{ $courseSchedule->days == 'Saturday' ? 'selected' : '' }}>Saturday</option>
-                                <option value="Sunday" {{ $courseSchedule->days == 'Sunday' ? 'selected' : '' }}>Sunday</option>
+                                <option value="Monday" {{ $courseSchedule->day == 'Monday' ? 'selected' : '' }}>Monday</option>
+                                <option value="Tuesday" {{ $courseSchedule->day == 'Tuesday' ? 'selected' : '' }}>Tuesday</option>
+                                <option value="Wednesday" {{ $courseSchedule->day == 'Wednesday' ? 'selected' : '' }}>Wednesday</option>
+                                <option value="Thursday" {{ $courseSchedule->day == 'Thursday' ? 'selected' : '' }}>Thursday</option>
+                                <option value="Friday" {{ $courseSchedule->day == 'Friday' ? 'selected' : '' }}>Friday</option>
+                                <option value="Saturday" {{ $courseSchedule->day == 'Saturday' ? 'selected' : '' }}>Saturday</option>
+                                <option value="Sunday" {{ $courseSchedule->day == 'Sunday' ? 'selected' : '' }}>Sunday</option>
                             </select>
-                            @error('days')
+                            @error('day')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>

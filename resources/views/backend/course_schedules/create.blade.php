@@ -35,21 +35,22 @@
                         </div>
                         
                         <div class="mb-3">
-                            <label>Day</label>
-                            <select name="days" class="form-control" required>
-                                <option value="">-- Select Day --</option>
-                                <option value="Monday">Monday</option>
-                                <option value="Tuesday">Tuesday</option>
-                                <option value="Wednesday">Wednesday</option>
-                                <option value="Thursday">Thursday</option>
-                                <option value="Friday">Friday</option>
-                                <option value="Saturday">Saturday</option>
-                                <option value="Sunday">Sunday</option>
-                            </select>
-                            @error('days')
-                                <div class="text-danger">{{ $message }}</div>
-                            @enderror
-                        </div>
+    <label>Day</label>
+    <select name="days" class="form-control" required>
+        <option value="">-- Select Day --</option>
+        <option value="Monday">Monday</option>
+        <option value="Tuesday">Tuesday</option>
+        <option value="Wednesday">Wednesday</option>
+        <option value="Thursday">Thursday</option>
+        <option value="Friday">Friday</option>
+        <option value="Saturday">Saturday</option>
+        <option value="Sunday">Sunday</option>
+    </select>
+    @error('days')
+        <div class="text-danger">{{ $message }}</div>
+    @enderror
+</div>
+                        
                         
                         <div class="mb-3">
                             <label>Start Time</label>
@@ -82,6 +83,7 @@
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
+                       
 
                         
 

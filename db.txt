@@ -1,0 +1,170 @@
+// Driving School Management System Database Schema
+
+Table users {
+  id int [pk, increment]
+  name varchar(255) [not null]
+  email varchar(255) [not null, unique]
+  password varchar(255) [not null]
+  phone varchar(20)
+  address text
+  user_type enum('admin', 'trainer', 'student', 'customer') [default: 'student']
+  profile_image varchar(255)
+  status enum('active', 'inactive') [default: 'active']
+  email_verified_at timestamp
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+}
+
+Table categories {
+  id int [pk, increment]
+  name varchar(255) [not null]
+  type enum('course', 'item') [not null]
+  description text
+  parent_id int [null]
+  image varchar(255)
+  status enum('active', 'inactive') [default: 'active']
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+}
+
+Table courses {
+  id int [pk, increment]
+  title varchar(255) [not null]
+  description text
+  category_id int
+  duration_hours int
+  price decimal(10, 2)
+  level enum('beginner', 'intermediate', 'advanced', 'special') [default: 'beginner']
+  image varchar(255)
+  status enum('active', 'inactive') [default: 'active']
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+}
+
+Table course_schedules {
+  id int [pk, increment]
+  course_id int
+  trainer_id int
+  start_date date
+  end_date date
+  days varchar(100)
+  time_slot varchar(100)
+  max_students int [default: 10]
+  current_students int [default: 0]
+  status enum('scheduled', 'ongoing', 'completed', 'cancelled') [default: 'scheduled']
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+}
+
+Table enrollments {
+  id int [pk, increment]
+  student_id int
+  schedule_id int
+  enrollment_date timestamp [default: `CURRENT_TIMESTAMP`]
+  status enum('pending', 'confirmed', 'completed', 'cancelled') [default: 'pending']
+  payment_status enum('pending', 'paid', 'failed') [default: 'pending']
+  amount_paid decimal(10, 2) [default: 0]
+  notes text
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+}
+
+Table reviews {
+  id int [pk, increment]
+  student_id int
+  course_id int
+  rating int [note: 'Value between 1 and 5']
+  comment text
+  status enum('pending', 'approved', 'rejected') [default: 'pending']
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+}
+
+
+Table coupons {
+  id int [pk, increment]
+  code varchar(50) [not null, unique]
+  discount_type enum('percentage', 'fixed') [default: 'percentage']
+  discount_value decimal(10, 2) [not null]
+  min_order_amount decimal(10, 2) [default: 0]
+  max_discount_amount decimal(10, 2)
+  usage_limit int
+  used_count int [default: 0]
+  start_date date
+  end_date date
+  status enum('active', 'inactive') [default: 'active']
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+}
+
+Table offers {
+  id int [pk, increment]
+  title varchar(255) [not null]
+  description text
+  discount_type enum('percentage', 'fixed') [default: 'percentage']
+  discount_value decimal(10, 2) [not null]
+  applicable_on enum('courses', 'items', 'all') [default: 'all']
+  min_purchase_amount decimal(10, 2) [default: 0]
+  start_date date
+  end_date date
+  status enum('active', 'inactive') [default: 'active']
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+}
+
+Table notifications {
+  id int [pk, increment]
+  user_id int
+  title varchar(255) [not null]
+  message text
+  type enum('info', 'success', 'warning', 'error') [default: 'info']
+  is_read boolean [default: false]
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+}
+
+Table payments {
+  id int [pk, increment]
+  order_id int [null]
+  enrollment_id int [null]
+  user_id int
+  payment_method enum('cash', 'card', 'bank_transfer', 'mobile_banking') [default: 'cash']
+  payment_type enum('course_fee', 'item_purchase') [not null]
+  amount decimal(12, 2) [not null]
+  transaction_id varchar(255) [unique, null]
+  status enum('pending', 'completed', 'failed', 'refunded') [default: 'pending']
+  payment_details json [null]
+  paid_at timestamp [null]
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+}
+
+Table payment_methods {
+  id int [pk, increment]
+  user_id int
+  method_type enum('card', 'bank_account', 'mobile_wallet') [not null]
+  provider varchar(100) [not null]
+  account_info json [not null]
+  is_default boolean [default: false]
+  status enum('active', 'inactive') [default: 'active']
+  created_at timestamp [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamp [default: `CURRENT_TIMESTAMP`]
+}
+
+// Relationships between tables
+Ref: categories.parent_id > categories.id
+Ref: courses.category_id > categories.id
+Ref: course_schedules.course_id > courses.id
+Ref: course_schedules.trainer_id > users.id
+Ref: enrollments.student_id > users.id
+Ref: enrollments.schedule_id > course_schedules.id
+Ref: reviews.student_id > users.id
+Ref: reviews.course_id > courses.id
+Ref: items.category_id > categories.id
+
+Ref: notifications.user_id > users.id
+Ref: payments.user_id > users.id
+Ref: payments.order_id > orders.id
+Ref: payments.enrollment_id > enrollments.id
+Ref: payment_methods.user_id > users.id
+
+Ref: "users"."address" < "users"."user_type"

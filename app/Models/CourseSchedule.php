@@ -9,17 +9,18 @@ class CourseSchedule extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'course_id',
-        'start_time',
-        'end_time',
-        'days',
-        'location',
-        'capacity'
-    ];
+ protected $fillable = [
+    'course_id',
+    'days', // নিশ্চিত করুন এখান 'days' আছে
+    'start_time',
+    'end_time',
+    'location',
+    'capacity'
+];
+    
 
-  public function course()
-{
-    return $this->belongsTo(\App\Models\Course::class);
-}
+    public function course()
+    {
+        return $this->belongsTo(\App\Models\Course::class);
+    }
 };
