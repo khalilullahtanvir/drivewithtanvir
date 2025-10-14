@@ -37,9 +37,12 @@ class EnrollmentRequstController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(EnrollmentRequst $enrollmentRequst)
+    public function show( $enrollmentRequst)
     {
-        //
+        $enrollmentRequst = EnrollmentRequst::find($enrollmentRequst);
+        
+        $enrollmentRequst->update(['status' => 'rejected']);
+        return redirect()->route('enrollment_request.index')->with('success', 'Enrollment request rejected successfully.');
     }
 
     /**
@@ -47,8 +50,15 @@ class EnrollmentRequstController extends Controller
      */
     public function edit(EnrollmentRequst $enrollment_request)
     {
-        $user = User::where('email', $enrollment_request->email)->first();
-        return view('backend.enrollment_request.edit', compact('enrollment_request', 'user'));
+        Enrollment::create([
+                    'student_id' => $enrollment_request->student_id,
+                    'course_id' => $enrollment_request->course_id,
+                    'enroll_date' => now(),
+                    'paymnt_status' => '',
+                    'amount_paid'=>0
+                ]);
+            $enrollment_request->update(['status' => 'approved']);
+        return redirect()->route('enrollment_request.index')->with('success', 'Enrollment request updated successfully.');
     }
 
     /**

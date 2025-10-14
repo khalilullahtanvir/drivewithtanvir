@@ -30,7 +30,7 @@
                         <tbody>
                             @forelse($schedules as $schedule)
                                 <tr>
-                                    <td>{{ $schedule->course ? $schedule->course->title : 'N/A' }}</td>
+                                    <td>{{ $schedule->course ? $schedule->course->name : 'N/A' }}</td>
                                     <td>{{ $schedule->start_time }}</td>
                                     <td>{{ $schedule->end_time }}</td>
                                     <td>{{ $schedule->days }}</td>

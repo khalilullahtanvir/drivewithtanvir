@@ -6,6 +6,7 @@ use App\Models\Enrollment;
 use Illuminate\Http\Request;
 use App\Models\Course;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class EnrollmentController extends Controller
 {
@@ -16,12 +17,12 @@ class EnrollmentController extends Controller
     }
 
    public function create()
-{
-    $students = User::where('user_type', 'student')->get();
-    $courses = Course::all();
+    {
+        $students = User::where('user_type', 'student')->get();
+        $courses = Course::all();
 
-    return view('enrollments.create', compact('students', 'courses'));
-}
+        return view('enrollment.create', compact('students', 'courses'));
+    }
 
 
     public function store(Request $request)
@@ -78,5 +79,18 @@ public function show($id)
 {
     $enrollment = Enrollment::with(['student', 'course'])->findOrFail($id);
     return view('enrollment.show', compact('enrollment'));
+}
+// app/Http/Controllers/EnrollmentController.php এ যোগ করুন
+public function enrollmentRequest($courseId)
+{
+    $course = Course::findOrFail($courseId);
+    
+    // যদি ইউজার লগইন করা থাকে, সরাসরি এনরোলমেন্ট পেজে নিয়ে যান
+    if (Auth::check()) {
+        return redirect()->route('frontend.enrollments.create', ['course_id' => $courseId]);
+    }
+    
+    // অন্যথায়, লগইন পেজে রিডাইরেক্ট করুন
+    return redirect()->route('login')->with('course_id', $courseId);
 }
 }

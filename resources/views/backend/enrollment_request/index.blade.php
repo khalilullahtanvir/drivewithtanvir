@@ -3,7 +3,6 @@
 @section('content')
 <div class="container">
     <h3>Enrollment List</h3>
-    <a href="{{ route('enrollment.create') }}" class="btn btn-primary mb-3">Add Enrollment</a>
 
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
@@ -14,10 +13,10 @@
             <tr>
                 <th>#SL</th>
                 <th>Course</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Address</th>
+                <th>Student Name</th>
+                <th>Student Email</th>
+                <th>Student Phone</th>
+                <th>Status</th>
                 <th>Action</th>
             </tr>
         </thead>
@@ -25,17 +24,15 @@
             @foreach($enrollment_requests as $i=>$enrollment)
             <tr>
                 <td>{{ ++$i }}</td>
-                <td>{{ $enrollment->course?->title }}</td>
-                <td>{{ $enrollment->name }}</td>
-                <td>{{ $enrollment->email }}</td>
-                <td>{{ $enrollment->phone }}</td>
-                <td>{{ $enrollment->address }}</td>
+                <td>{{ $enrollment->course?->name }}</td>
+                <td>{{ $enrollment->student->name }}</td>
+                <td>{{ $enrollment->student->email }}</td>
+                <td>{{ $enrollment->student->phone }}</td>
+                <td>{{ $enrollment->status }}</td>
                 <td>
-                    <a href="{{ route('enrollment_request.edit', $enrollment->id) }}" class="btn btn-warning btn-sm">Edit</a>
-                    <form action="{{ route('enrollment_request.destroy', $enrollment->id) }}" method="POST" style="display:inline-block">
-                        @csrf @method('DELETE')
-                        <button class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</button>
-                    </form>
+                    <a onclick="return confirm('are you sure?')" href="{{ route('enrollment_request.edit', $enrollment->id) }}" class="btn btn-warning btn-sm">Approve</a>
+                    <a onclick="return confirm('are you sure?')" href="{{ route('enrollment_request.show', $enrollment->id) }}" class="btn btn-danger btn-sm">Reject</a>
+                    
                 </td>
             </tr>
             @endforeach

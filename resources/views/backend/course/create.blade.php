@@ -18,8 +18,8 @@
         @csrf
 
         <div class="form-group">
-            <label for="title">Course Title</label>
-            <input type="text" name="title" id="title" value="{{ old('title') }}" class="form-control" required>
+            <label for="name">Course name</label>
+            <input type="text" name="name" id="name" value="{{ old('name') }}" class="form-control" required>
         </div>
 
         <div class="form-group">

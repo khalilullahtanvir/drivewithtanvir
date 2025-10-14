@@ -19,7 +19,7 @@
                     <table class="table table-bordered table-striped">
                         <thead class="table-dark">
                             <tr>
-                                <th>Title</th>
+                                <th>Name</th>
                                 <th>Image</th>
                                 <th>Category</th>
                                 <th>Duration (hours)</th>
@@ -32,7 +32,7 @@
                         <tbody>
                             @forelse($courses as $course)
                                 <tr>
-                                    <td>{{ $course->title }}</td>
+                                    <td>{{ $course->name }}</td>
                                     <td>
                                         @if($course->image)
                                             <img src="{{ asset('storage/courses/' . $course->image) }}" 

@@ -9,6 +9,8 @@
 
                 <div class="card-body">
                     <form method="POST" action="{{ route('login') }}">
+                        <!-- resources/views/auth/login.blade.php এ ফর্মের ভিতরে -->
+<input type="hidden" name="course_id" value="{{ $courseId ?? '' }}">
                         @csrf
 
                         <div class="row mb-3">

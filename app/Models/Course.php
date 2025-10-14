@@ -9,7 +9,7 @@ class Course extends Model
 {
     use HasFactory;
   protected $fillable = [
-        'title',
+        'name',
         'description',
         'category_id',
         'duration_hours',

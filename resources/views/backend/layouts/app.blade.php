@@ -60,6 +60,11 @@
                     <i class="fas fa-fw fa-chart-area"></i>
                     <span>Courses</span></a>
             </li>
+             <li class="nav-item">
+                <a class="nav-link" href="{{route('course_detail.index')}}">
+                    <i class="fas fa-fw fa-table"></i>
+                    <span>Course Detail</span></a>
+            </li>
 
             <!-- Nav Item - Tables -->
             <li class="nav-item">
@@ -71,6 +76,15 @@
                 <a class="nav-link" href="{{route('user.index')}}">
                     <i class="fas fa-fw fa-table"></i>
                     <span>User</span></a>
+                    
+            <!-- Nav Item - Payment -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('payment.index') }}">
+                    <i class="fas fa-fw fa-money-bill-wave"></i>
+                    <span>Payments</span>
+                </a>
+            </li>
+
             </li>
             <!-- Nav Item - Pages Collapse Menu -->
             <li class="nav-item">

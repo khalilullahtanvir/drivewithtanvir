@@ -10,7 +10,7 @@ class Enrollment extends Model
     use HasFactory;
 
     protected $fillable = [
-        'student_id', 'course_id', 'enrollment_date', 'status', 'amount_paid', 'payment_method', 'transaction_id', 'notes'
+        'student_id', 'course_id', 'enroll_date', 'amount_paid'
     ];
 
     public function student()
@@ -22,4 +22,9 @@ class Enrollment extends Model
     {
         return $this->belongsTo(Course::class, 'course_id');
     }
+    public function payment()
+    {
+        return $this->hasOne(Payment::class);
+    }
+
 }

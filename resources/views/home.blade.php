@@ -174,7 +174,7 @@
                             <img class="img-fluid" src="{{ asset('storage/courses/' . $course->image) }}" alt="">
                             
                             <div class="courses-overlay">
-                                <a class="btn btn-outline-primary border-2" href="{{route('enrollment_request',$course->id)}}">Enrollment Request</a>
+                                <a class="btn btn-outline-primary border-2" href="{{route('front.enrollment_request',$course->id)}}">Enrollment Request</a>
                                 {{-- <a href="javascript:void(0)" onclick="addToCart({{$product->id}})" class="btn btn-outline-primary border-2">Enrollment <i class="fa fa-cart-plus ms-2"></i></a> --}}
                             </div>
                         </div>

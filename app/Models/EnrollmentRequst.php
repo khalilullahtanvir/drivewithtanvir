@@ -10,15 +10,18 @@ class EnrollmentRequst extends Model
     use HasFactory;
     protected $fillable = [
         'course_id',
-        'name',
-        'email',
-        'phone',
-        'address',
+        'student_id',
+        'request_date',
         'status',
     ];
 
     public function course()
     {
         return $this->belongsTo(Course::class, 'course_id');
+    }
+
+    public function student()
+    {
+        return $this->belongsTo(Student::class, 'student_id');
     }
 }

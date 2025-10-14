@@ -84,9 +84,12 @@
                 <a href="{{route('welcome')}}" class="nav-item nav-link active">Home</a>
                 <a href="{{route('about')}}" class="nav-item nav-link">About</a>
                 <a href="{{route('courses')}}" class="nav-item nav-link">Courses</a>
+                {{-- <a href="{{ route('course.details', $course->id) }}">View Details</a> --}}
+
                 <div class="nav-item dropdown">
                     <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
                     <div class="dropdown-menu bg-light m-0">
+                        
                         <a href="feature.html" class="dropdown-item">Features</a>
                         <a href="appointment.html" class="dropdown-item">Appointment</a>
                         <a href="team.html" class="dropdown-item">Our Team</a>
@@ -96,7 +99,11 @@
                 </div>
                 <a href="contact.html" class="nav-item nav-link">Contact</a>
             </div>
-            <a href="" class="btn btn-primary py-4 px-lg-5 d-none d-lg-block">Get Started<i class="fa fa-arrow-right ms-3"></i></a>
+            @auth('student')
+                <a href="{{route('student_panel.dashboard')}}" class="btn btn-primary py-4 px-lg-5 d-none d-lg-block">My Dashboard<i class="fa fa-arrow-right ms-3"></i></a>
+            @else
+            <a href="{{route('student_panel.login')}}" class="btn btn-primary py-4 px-lg-5 d-none d-lg-block">Get Started<i class="fa fa-arrow-right ms-3"></i></a>
+            @endauth
         </div>
     </nav>
     <!-- Navbar End -->

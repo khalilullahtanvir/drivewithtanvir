@@ -26,7 +26,7 @@
                             <select name="course_id" class="form-control" required>
                                 <option value="">-- Select Course --</option>
                                 @foreach($courses as $course)
-                                    <option value="{{ $course->id }}">{{ $course->title }}</option>
+                                    <option value="{{ $course->id }}">{{ $course->name }}</option>
                                 @endforeach
                             </select>
                             @error('course_id')

@@ -14,10 +14,8 @@ return new class extends Migration
         Schema::create('enrollment_requsts', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('course_id');
-            $table->string('name');
-            $table->string('email');
-            $table->string('phone');
-            $table->string('address')->nullable();
+            $table->unsignedBigInteger('student_id');
+            $table->date('request_date');
             $table->string('status')->default('pending');
             $table->timestamps();
         });

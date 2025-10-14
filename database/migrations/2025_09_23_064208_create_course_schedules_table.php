@@ -9,26 +9,19 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('course_schedules', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('course_id')->constrained()->onDelete('cascade');
-            $table->time('start_time');
-            $table->time('end_time')->nullable();
-            $table->string('days')->nullable();
-            $table->string('location')->nullable();
-            $table->integer('capacity')->nullable();
-            $table->string('status')->default('active'); // status ফিল্ড যোগ করা হয়েছে
-            $table->timestamps();
-        });
-    }
+  public function up()
+{
+    Schema::create('course_schedules', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('course_id')->constrained()->onDelete('cascade');
+        $table->string('days');
+        $table->time('start_time');
+        $table->time('end_time')->nullable();
+        $table->string('location')->nullable();
+        $table->integer('capacity')->nullable();
+        $table->enum('status', ['active', 'inactive'])->default('active');
+        $table->timestamps();
+    });
+}
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
-    {
-        Schema::dropIfExists('course_schedules');
-    }
-};
+    };
