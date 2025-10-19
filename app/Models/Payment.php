@@ -20,10 +20,11 @@ class Payment extends Model
         'status',
     ];
 
-    public function enrollment()
-    {
-        return $this->belongsTo(Enrollment::class);
-    }
+   public function enrollment()
+{
+    return $this->belongsTo(\App\Models\Enrollment::class);
+}
+
    
 }
 

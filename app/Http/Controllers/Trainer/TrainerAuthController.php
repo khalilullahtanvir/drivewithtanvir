@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Trainer;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Trainer;
-use Illuminate\Support\Facades\Auth;
 
 class TrainerAuthController extends Controller
 {

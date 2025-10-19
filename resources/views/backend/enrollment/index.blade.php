@@ -24,8 +24,8 @@
             <tr>
                 <td>{{ $enrollment->id }}</td>
                 <td>{{ $enrollment->student?->name }}</td>
-                <td>{{ $enrollment->course->title }}</td>
-                <td>{{ $enrollment->enrollment_date }}</td>
+                <td>{{ $enrollment->course->name }}</td>
+                <td>{{ \Carbon\Carbon::parse($enrollment->enrollment_date)->format('d M, Y') }}</td>
                 <td>
                     <a href="{{ route('enrollment.edit', $enrollment->id) }}" class="btn btn-warning btn-sm">Edit</a>
                     <form action="{{ route('enrollment.destroy', $enrollment->id) }}" method="POST" style="display:inline-block">

@@ -1,10 +1,13 @@
 <?php
 
 namespace App\Http\Controllers\Trainer;
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Course;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Trainer;
+
 class TrainerCourseController extends Controller
 {
     public function index(){

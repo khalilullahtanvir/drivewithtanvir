@@ -11,7 +11,7 @@ class PaymentController extends Controller
 {
     public function index()
     {
-      $payments = Payment::with(['enrollment.user', 'enrollment.course'])->latest()->get();
+      $payments = Payment::with(['enrollment.student', 'enrollment.course'])->latest()->get();
 
         return view('backend.payment.index', compact('payments'));
     }

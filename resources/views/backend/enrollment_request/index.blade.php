@@ -15,7 +15,7 @@
                 <th>Course</th>
                 <th>Student Name</th>
                 <th>Student Email</th>
-                <th>Student Phone</th>
+                
                 <th>Status</th>
                 <th>Action</th>
             </tr>
@@ -27,7 +27,7 @@
                 <td>{{ $enrollment->course?->name }}</td>
                 <td>{{ $enrollment->student->name }}</td>
                 <td>{{ $enrollment->student->email }}</td>
-                <td>{{ $enrollment->student->phone }}</td>
+               
                 <td>{{ $enrollment->status }}</td>
                 <td>
                     <a onclick="return confirm('are you sure?')" href="{{ route('enrollment_request.edit', $enrollment->id) }}" class="btn btn-warning btn-sm">Approve</a>

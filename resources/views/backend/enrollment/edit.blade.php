@@ -41,7 +41,7 @@
                                     <select name="course_id" class="form-control" required>
                                         @foreach($courses as $course)
                                             <option value="{{ $course->id }}" {{ $enrollment->course_id == $course->id ? 'selected' : '' }}>
-                                                {{ $course->title }}
+                                                {{ $course->name }}
                                             </option>
                                         @endforeach
                                     </select>
